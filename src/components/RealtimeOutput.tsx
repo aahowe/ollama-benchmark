@@ -25,8 +25,8 @@ const RealtimeOutput: React.FC<RealtimeOutputProps> = ({ text, running, currentT
         </div>
 
         <div className="flex-1 min-h-0">
-          <div className="mockup-code bg-base-100/95 dark:bg-base-300/80 border border-base-300/60 dark:border-base-600/60 h-full overflow-y-auto shadow-soft-inner backdrop-blur-sm">
-            <pre className="text-sm whitespace-pre-wrap break-words px-4 py-3 text-slate-800 dark:text-slate-200 leading-relaxed">
+          <div className="bg-base-200/60 dark:bg-base-300/40 border border-base-300/60 dark:border-base-600/60 rounded-lg h-full overflow-y-auto shadow-inner backdrop-blur-sm">
+            <pre className="text-sm whitespace-pre-wrap break-words px-4 py-3 text-base-content/80 dark:text-base-content/70 leading-relaxed">
               {text || '等待开始...'}
               {running && <span className="animate-pulse text-primary font-bold ml-1">|</span>}
             </pre>
