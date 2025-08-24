@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Theme-aware shadow tokens */
+:root {
+  --shadow-color: 0 0 0; /* default fallback */
+  --shadow-strength: 0.12;
+  --shadow-ambient: 0.06;
+}
+
+html[data-theme='light'], :root .light {
+  --shadow-color: 0 0 0;
+  --shadow-strength: 0.14;
+  --shadow-ambient: 0.07;
+}
+
+html[data-theme='dark'], :root .dark {
+  --shadow-color: 0 0 0;
+  --shadow-strength: 0.5; /* stronger spread but low alpha below */
+  --shadow-ambient: 0.22;
+}
+
+/* Natural elevation presets */
+@layer utilities {
+  .shadow-card {
+    box-shadow:
+      0 1px 1px rgb(var(--shadow-color) / calc(var(--shadow-ambient) + 0.02)),
+      0 2px 4px rgb(var(--shadow-color) / var(--shadow-ambient)),
+      0 8px 16px rgb(var(--shadow-color) / var(--shadow-strength));
+  }
+
+  .shadow-card-hover {
+    box-shadow:
+      0 1px 1px rgb(var(--shadow-color) / calc(var(--shadow-ambient) + 0.03)),
+      0 4px 8px rgb(var(--shadow-color) / calc(var(--shadow-ambient) + 0.02)),
+      0 16px 32px rgb(var(--shadow-color) / calc(var(--shadow-strength) + 0.06));
+  }
+
+  .shadow-soft-inner {
+    box-shadow: inset 0 1px 3px rgb(var(--shadow-color) / 0.2);
+  }
+}
